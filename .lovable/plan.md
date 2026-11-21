@@ -1,13 +1,12 @@
-# Cyberpunk command-center redesign
+# FRIMAT corporate enterprise theme
 
 ## User experience
-- Establish one consistent terminal-black, neon-lime and holographic-cyan visual language across the public site, shop, portal and admin screens, using the existing design tokens.
-- Reorganize the homepage around an operational hero with live counters and clear portal actions, then a scannable service-module grid, a four-step workflow timeline, verified review logs and an organized command-grid footer.
-- Preserve the shop search and visible category filters directly beneath its heading; style inventory, pricing and stock indicators to match the system.
-- Improve the shared navigation and responsive layouts without changing sign-in requirements or access rules.
+- Replace the cyberpunk look across public pages, shop, sign-in, client portal and admin screens with a crisp, light corporate technology style.
+- Use the requested off-white and white surfaces, slate borders, deep navy headings and primary actions, emerald trust accents, and modern Inter typography.
+- Remove HUD labels, neon glows, scanlines and sci-fi framing; use clear business labels and restrained, accessible status badges instead.
+- Preserve all existing routes, authentication, repair tracking, WhatsApp contact, shop interactions and database behavior.
 
 ## Technical approach
-- Review and update the shared semantic CSS tokens and reusable HUD styles first; retain Times New Roman for general copy and JetBrains Mono for technical labels and numbers.
-- Refine the existing Navbar, hero, services, shop, workflow, testimonials and footer components rather than duplicating app routes or changing Supabase behavior.
-- Apply shared styling to portal, admin and other existing pages, keeping their current components, authentication, data flows, routes and role permissions intact.
-- Validate desktop and mobile layouts, shop search/category interactions, and the current preview diagnostics after the changes.
+- Update global semantic CSS tokens and Tailwind font settings, ensuring the light palette remains consistent across theme classes.
+- Refine shared styling and UI-only labels in existing pages and components; do not alter backend logic or persisted status values.
+- Check the global experience and representative shop and portal screens, then review build and preview diagnostics.

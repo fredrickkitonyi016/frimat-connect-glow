@@ -1,6 +1,6 @@
-# Redesign roadmap
+# FRIMAT corporate theme roadmap
 
-- [ ] Unify global colors, surfaces, typography, HUD treatments, and responsive motion.
-- [ ] Rework homepage visual hierarchy and key sections (services, process, products, reviews, footer).
-- [ ] Align shop inventory/search/filter layout with the site theme.
-- [ ] Verify routes, preview rendering, and build diagnostics while preserving auth and portal flows.
+- [ ] Replace global colors, typography, surfaces, and cyberpunk effects with the requested light corporate theme.
+- [ ] Remove HUD-style wording and apply business labels across the public site, sign-in, portal, and admin screens.
+- [ ] Preserve existing routes, authentication, repair tracking, WhatsApp, shop, and database behavior.
+- [ ] Verify the public and gated app appearance, shop controls, and build diagnostics.
