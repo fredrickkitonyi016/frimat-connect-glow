@@ -9,20 +9,20 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-glow",
+        default: "bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-sm",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "border border-primary/30 bg-background/50 backdrop-blur-sm hover:bg-primary/10 hover:border-primary/50 hover:text-primary",
+          "border border-border bg-card hover:bg-muted hover:border-primary/30 hover:text-foreground",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80 hover:shadow-[0_0_20px_hsl(var(--secondary)/0.4)]",
-        ghost: "hover:bg-accent/10 hover:text-accent",
+          "bg-secondary text-secondary-foreground hover:bg-secondary/90",
+        ghost: "hover:bg-muted hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        glass: "glass hover-glow border-primary/20 bg-gradient-to-r from-primary to-accent text-primary-foreground font-semibold hover:shadow-neon",
-        hero: "relative overflow-hidden glass border-primary/30 text-lg px-8 py-4 rounded-xl font-bold bg-gradient-to-r from-primary via-secondary to-accent text-white hover:scale-[1.02] hover:shadow-neon transition-all duration-300",
-        nav: "glass border-primary/10 text-foreground hover:text-primary hover:bg-primary/10 hover:border-primary/30 transition-all duration-300",
-        cyber: "relative overflow-hidden bg-gradient-to-r from-primary to-accent text-white font-semibold rounded-lg hover:shadow-neon before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-500",
-        neon: "relative border-2 border-primary bg-transparent text-primary font-semibold hover:bg-primary/10 hover:shadow-[0_0_20px_hsl(var(--primary)/0.5),0_0_40px_hsl(var(--primary)/0.3)] transition-all duration-300",
+        glass: "border border-border bg-card text-foreground hover:bg-muted hover:border-primary/30",
+        hero: "bg-primary text-primary-foreground px-8 py-4 text-lg font-semibold hover:bg-primary/90 hover:shadow-sm transition-all duration-200",
+        nav: "bg-card text-foreground hover:text-primary hover:bg-muted transition-colors",
+        cyber: "bg-primary text-primary-foreground font-semibold rounded-lg hover:bg-primary/90",
+        neon: "border border-secondary bg-transparent text-secondary font-semibold hover:bg-secondary/10 transition-colors",
       },
       size: {
         default: "h-10 px-4 py-2",

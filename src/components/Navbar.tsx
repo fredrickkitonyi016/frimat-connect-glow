@@ -5,7 +5,6 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { useCart } from "@/contexts/CartContext";
 import { CartDrawer } from "@/components/CartDrawer";
 import { useCartStore } from "@/stores/cartStore";
-import ThemeToggle from "@/components/ThemeToggle";
 import frimatLogo from "@/assets/frimat-logo.png";
 import HelpCentreModal from "@/components/HelpCentreModal";
 import UserMenu from "@/components/UserMenu";
@@ -276,7 +275,6 @@ export default function Navbar() {
           }`}>
             {/* Theme Toggle */}
             <div className="flex justify-end mb-4">
-              <ThemeToggle />
             </div>
 
             <nav className="flex-1 space-y-2 pb-32">
@@ -430,7 +428,6 @@ export default function Navbar() {
                 <a href="#contact" onClick={(e) => { e.preventDefault(); handleNavigation('#contact'); }} className="text-muted-foreground hover:text-primary transition-colors">
                   Careers
                 </a>
-                <ThemeToggle />
               </div>
             </div>
           </div>
@@ -500,15 +497,14 @@ export default function Navbar() {
                           <div className={`${item.menuKey === 'services' ? 'grid grid-cols-2 gap-1' : 'space-y-1'}`}>
                             {menuData.items.map((subItem) => {
                               const SubIcon = subItem.icon;
-                              const gradient = (subItem as any).gradient || 'from-primary to-accent';
                               return (
                                 <button
                                   key={subItem.name}
                                   onClick={() => handleNavigation(subItem.href)}
                                   className="w-full flex items-start gap-3 p-3 rounded-xl hover:bg-muted/50 transition-all duration-200 group"
                                 >
-                                  <div className={`p-2 rounded-lg bg-gradient-to-br ${gradient} shadow-md group-hover:shadow-lg group-hover:scale-110 transition-all duration-200`}>
-                                    <SubIcon size={18} className="text-white" />
+                                  <div className="p-2 rounded-lg bg-primary/10 transition-colors duration-200 group-hover:bg-primary/15">
+                                    <SubIcon size={18} className="text-primary" />
                                   </div>
                                   <div className="text-left flex-1 min-w-0">
                                     <div className="font-medium text-foreground group-hover:text-primary transition-colors truncate">{subItem.name}</div>
@@ -547,11 +543,6 @@ export default function Navbar() {
                 <Phone size={16} />
               </a>
 
-              {/* Theme Toggle - visible on tablet */}
-              <div className="hidden md:block lg:hidden">
-                <ThemeToggle />
-              </div>
-              
               {/* Cart Button */}
               <button
                 onClick={() => setIsCartOpen(true)}

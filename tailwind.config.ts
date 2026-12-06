@@ -19,10 +19,10 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ['Times New Roman', 'Times', 'serif'],
-				serif: ['Times New Roman', 'Times', 'serif'],
-				display: ['Times New Roman', 'Times', 'serif'],
-				mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+				sans: ['Inter', 'Arial', 'sans-serif'],
+				serif: ['Inter', 'Arial', 'sans-serif'],
+				display: ['Inter', 'Arial', 'sans-serif'],
+				mono: ['Inter', 'Arial', 'sans-serif'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',
@@ -71,19 +71,6 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-			// Matrix HUD / Cyberpunk colors
-				cyber: {
-					blue: '#00E5FF',      // holographic cyan (legacy alias)
-					purple: '#00FF66',    // neon lime (legacy alias)
-					cyan: '#00E5FF',
-					red: '#ef4444',
-					dark: '#0A0D0E',      // terminal black
-					copper: '#00FF66',    // legacy alias -> lime
-					ember: '#00FF41',
-					amber: '#00E5FF',     // legacy alias -> cyan
-					lime: '#00FF66',
-					grid: '#0F1416',
-				}
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
@@ -92,8 +79,8 @@ export default {
 				xl: 'var(--radius-xl)',
 			},
 			boxShadow: {
-				'glow': 'var(--shadow-glow)',
-				'neon': 'var(--shadow-neon)',
+				'glow': 'var(--shadow-md)',
+				'neon': 'var(--shadow-md)',
 				'glass': 'var(--glass-shadow)',
 			},
 			keyframes: {
@@ -199,7 +186,7 @@ export default {
 			backgroundImage: {
 				'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
 				'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-				'cyber-grid': 'linear-gradient(hsl(var(--primary) / 0.03) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary) / 0.03) 1px, transparent 1px)',
+				'cyber-grid': 'none',
 			}
 		}
 	},
