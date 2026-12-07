@@ -150,11 +150,11 @@ export default function HeroSection() {
             {/* Badge */}
             <motion.div 
               variants={itemVariants}
-              className="inline-flex items-center gap-2 bg-primary/10 border border-primary/40 px-4 py-2 backdrop-blur-sm hover:bg-primary/20 transition-all duration-300 cursor-default"
+              className="inline-flex items-center gap-2 rounded-full bg-secondary/10 border border-secondary/20 px-4 py-2 cursor-default"
             >
-              <Sparkles className="w-4 h-4 text-primary animate-pulse" />
-              <span className="text-xs font-mono uppercase tracking-[0.2em] text-primary">System Status: Operational</span>
-              <span className="text-sm font-medium text-foreground hidden sm:inline">| Nairobi Tech &amp; Security Command</span>
+              <Sparkles className="w-4 h-4 text-secondary" />
+              <span className="text-xs font-medium text-secondary">Technology, security and repair services</span>
+              <span className="text-sm font-medium text-foreground hidden sm:inline">· Serving Nairobi and nearby counties</span>
             </motion.div>
 
             {/* Main Heading */}
@@ -321,7 +321,7 @@ export default function HeroSection() {
         transition={{ delay: 1.5, duration: 0.5 }}
       >
         <div className="flex flex-col items-center gap-2">
-          <span className="hud-label">Scroll // Initiate</span>
+          <span className="text-xs text-muted-foreground">Scroll to explore</span>
           <div className="w-6 h-10 border-2 border-primary/50 rounded-full flex justify-center backdrop-blur-sm hover:border-primary transition-colors">
             <motion.div 
               className="w-1 h-3 bg-primary rounded-full mt-2"

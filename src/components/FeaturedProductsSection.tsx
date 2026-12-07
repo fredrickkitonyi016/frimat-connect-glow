@@ -11,7 +11,7 @@ const products = [
   {
     icon: Camera,
     image: cctvKit,
-    code: "UNIT-01",
+    code: "CCTV SYSTEM",
     name: "4K CCTV Camera System",
     detail: "4-camera kit with night vision, DVR and 1TB storage. Installation included.",
     price: "KSh 45,000",
@@ -20,7 +20,7 @@ const products = [
   {
     icon: Wifi,
     image: wifiRouter,
-    code: "UNIT-02",
+    code: "NETWORKING",
     name: "Enterprise WiFi Router",
     detail: "Dual-band business router with strong coverage for offices and rentals.",
     price: "KSh 12,500",
@@ -29,7 +29,7 @@ const products = [
   {
     icon: Laptop,
     image: laptopImg,
-    code: "UNIT-03",
+    code: "BUSINESS LAPTOP",
     name: "Refurbished Business Laptop",
     detail: "Core i5, 8GB RAM, 256GB SSD. Tested, cleaned and ready to work.",
     price: "KSh 28,000",
@@ -38,7 +38,7 @@ const products = [
   {
     icon: HardDrive,
     image: networkKit,
-    code: "UNIT-04",
+    code: "ACCESSORIES",
     name: "Network & Cabling Kit",
     detail: "Switch, cables and connectors for a neat office network setup.",
     price: "KSh 9,800",
@@ -54,7 +54,7 @@ export default function FeaturedProductsSection() {
       <div className="matrix-overlay" />
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
-          <div className="hud-status mx-auto mb-5">System Status: Operational</div>
+          <div className="hud-status mx-auto mb-5">Featured products</div>
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
             <span className="text-foreground">Featured Hardware &amp; </span>
             <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Services</span>

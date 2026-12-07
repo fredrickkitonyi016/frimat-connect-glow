@@ -20,8 +20,8 @@ const SiteGate = ({ children }: { children: ReactNode }) => {
       {locked && (
         <div className="fixed inset-0 z-[100] overflow-y-auto bg-background/70 backdrop-blur-xl">
           {loading ? (
-            <div className="min-h-screen flex items-center justify-center font-mono text-xs text-primary">
-              [SYSTEM] ESTABLISHING SECURE SESSION…
+            <div className="min-h-screen flex items-center justify-center text-sm text-muted-foreground">
+              Checking your sign-in…
             </div>
           ) : <PortalSignIn />}
         </div>

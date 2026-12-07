@@ -34,7 +34,7 @@ export default function ServicesSection() {
       icon: Camera,
       gradient: "from-lime-500 to-cyan-500",
       image: cctvHudImage,
-      op: "Deploy Security Grid",
+      op: "Security systems",
       title: "CCTV & Security Systems",
       description: "Cameras, alarms and access control installed and set up on your phone.",
       features: ["4K camera installation", "Remote phone viewing", "Alarm & access control", "Repairs & upgrades"],
@@ -44,7 +44,7 @@ export default function ServicesSection() {
       icon: Wifi,
       gradient: "from-cyan-500 to-lime-500",
       image: wifiHudImage,
-      op: "Signal Uplink Online",
+      op: "Networking & WiFi",
       title: "Network & WiFi Solutions",
       description: "Strong, reliable internet for homes, offices, rentals and hotels.",
       features: ["WiFi setup & boosting", "Structured cabling", "Office networks", "Hotspot billing systems"],
@@ -54,7 +54,7 @@ export default function ServicesSection() {
       icon: Wrench,
       gradient: "from-emerald-500 to-lime-500",
       image: repairHudImage,
-      op: "Diagnostic Mode Initiated",
+      op: "Device repair",
       title: "Electronics Repair",
       description: "Phone, laptop and TV repairs done fast, with genuine parts.",
       features: ["Phone screens & batteries", "Laptop repairs", "TV & audio repair", "Data recovery"],
@@ -64,7 +64,7 @@ export default function ServicesSection() {
       icon: Shield,
       gradient: "from-lime-600 to-emerald-500",
       image: cybersecurityImage,
-      op: "Threat Shield Active",
+      op: "Cybersecurity",
       title: "Cybersecurity",
       description: "Keep your business data, accounts and systems safe from attacks.",
       features: ["Security checks", "Antivirus & firewalls", "Staff training", "Backup & recovery"],
@@ -74,7 +74,7 @@ export default function ServicesSection() {
       icon: Bitcoin,
       gradient: "from-cyan-500 to-lime-500",
       image: webDevImage,
-      op: "Ledger Protocol Ready",
+      op: "Crypto support",
       title: "Crypto Support",
       description: "Simple, safe guidance on wallets, trading and mining setups.",
       features: ["Wallet setup", "Safe trading basics", "Mining rig support", "Scam protection advice"],
@@ -84,7 +84,7 @@ export default function ServicesSection() {
       icon: ShoppingBag,
       gradient: "from-lime-500 to-cyan-500",
       image: networkHudImage,
-      op: "Inventory Grid Synced",
+      op: "Hardware supply",
       title: "Tech Retail & Supply",
       description: "Genuine cameras, routers, laptops and accessories at fair prices.",
       features: ["CCTV kits", "Routers & switches", "Laptops & accessories", "Bulk office supply"],
@@ -94,7 +94,7 @@ export default function ServicesSection() {
       icon: Globe,
       gradient: "from-cyan-500 to-lime-400",
       image: webDevImage,
-      op: "Deploy Web Node",
+      op: "Web development",
       title: "Websites & Online Shops",
       description: "Get your business online with a clean, fast website customers trust.",
       features: ["Business websites", "Online stores", "Payment integration", "Hosting & domains"],
@@ -104,7 +104,7 @@ export default function ServicesSection() {
       icon: Building2,
       gradient: "from-cyan-500 to-emerald-500",
       image: itSupportImage,
-      op: "Portal Access Granted",
+      op: "Government services",
       title: "Government & Cyber Services",
       description: "Help with KRA, HELB, SHA, e-Citizen, printing and CV writing.",
       features: ["KRA iTax filing", "HELB applications", "SHA registration", "Printing & scanning"],
@@ -121,7 +121,7 @@ export default function ServicesSection() {
       />
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
-          <div className="hud-status mx-auto mb-5">Service Modules: 08 Online</div>
+          <div className="hud-status mx-auto mb-5">Our services</div>
           <h2 className="text-5xl font-bold mb-6">
             <span className="text-foreground">Our </span>
             <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">

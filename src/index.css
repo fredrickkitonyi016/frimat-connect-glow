@@ -2,10 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* FRIMAT TECHNOLOGIES Design System - Futuristic Tech Theme
-All colors MUST be HSL for proper theming.
-Premium cyberpunk aesthetic with cinematic visuals.
-*/
+/* FRIMAT Technologies design system. Theme colors use HSL tokens for consistency. */
 
 @layer base {
   :root {
@@ -1316,4 +1313,276 @@ Premium cyberpunk aesthetic with cinematic visuals.
     );
     opacity: 0.7;
   }
+}
+
+/* Final corporate theme: overrides legacy HUD styles while retaining their class hooks. */
+:root,
+:root.dark,
+:root.light {
+  color-scheme: light;
+  --background: 210 40% 98%;
+  --foreground: 222 47% 11%;
+  --primary: 222 47% 11%;
+  --primary-foreground: 0 0% 100%;
+  --primary-glow: 222 47% 18%;
+  --secondary: 160 94% 30%;
+  --secondary-foreground: 0 0% 100%;
+  --secondary-glow: 160 94% 36%;
+  --accent: 160 94% 30%;
+  --accent-foreground: 0 0% 100%;
+  --accent-glow: 160 94% 36%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --card-glass: 0 0% 100%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 222 47% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+  --gradient-hero: linear-gradient(180deg, #F8FAFC, #FFFFFF);
+  --gradient-card: #FFFFFF;
+  --gradient-button: hsl(var(--primary));
+  --gradient-glow: none;
+  --gradient-mesh: none;
+  --gradient-cyber: hsl(var(--primary));
+  --gradient-neon: hsl(var(--secondary));
+  --glass-bg: #FFFFFF;
+  --glass-border: #E2E8F0;
+  --glass-shadow: 0 1px 3px hsl(222 47% 11% / 0.06);
+  --shadow-sm: 0 1px 2px hsl(222 47% 11% / 0.05);
+  --shadow-md: 0 4px 12px hsl(222 47% 11% / 0.08);
+  --shadow-lg: 0 10px 24px hsl(222 47% 11% / 0.10);
+  --shadow-xl: 0 18px 36px hsl(222 47% 11% / 0.12);
+  --shadow-glow: var(--shadow-md);
+  --shadow-neon: var(--shadow-md);
+  --sidebar-background: 0 0% 100%;
+  --sidebar-foreground: 222 47% 11%;
+  --sidebar-primary: 222 47% 11%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 210 40% 96%;
+  --sidebar-accent-foreground: 222 47% 11%;
+  --sidebar-border: 214 32% 91%;
+  --sidebar-ring: 222 47% 11%;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html,
+body {
+  background: #F8FAFC;
+  color: #0F172A;
+  font-family: Inter, Arial, sans-serif;
+  letter-spacing: normal;
+}
+
+body {
+  background-image: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #0F172A;
+  font-family: Inter, Arial, sans-serif;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none !important;
+}
+
+.font-mono,
+.font-display,
+.stat-counter,
+.hud-numeric,
+.hud-label,
+code,
+pre,
+button,
+input,
+select,
+textarea {
+  font-family: Inter, Arial, sans-serif !important;
+  font-feature-settings: normal;
+  letter-spacing: normal !important;
+}
+
+.uppercase,
+[class*="tracking-"] {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+.glass,
+.glass-card,
+.hud-frame,
+.hud-frame-cyan {
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-lg);
+  background: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.glass-card:hover,
+.hud-frame:hover {
+  border-color: hsl(var(--secondary) / 0.3);
+  box-shadow: var(--shadow-md);
+}
+
+.glass-card::before,
+.glass-card::after,
+.hud-frame::before,
+.hud-frame::after,
+.pulse-ring::before {
+  display: none !important;
+}
+
+.hud-label,
+.hud-status,
+.tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px solid hsl(var(--secondary) / 0.2);
+  border-radius: 9999px;
+  background: hsl(var(--secondary) / 0.08);
+  padding: 0.25rem 0.625rem;
+  color: hsl(var(--secondary));
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: none;
+}
+
+body::after,
+.matrix-overlay,
+.tech-particles,
+.particle,
+.cyber-grid,
+.hud-scan::after {
+  display: none !important;
+}
+
+.glow-primary,
+.glow-secondary,
+.glow-accent,
+.glow-neon,
+.hover-glow,
+.neon-border,
+.neon-text,
+.neon-text-cyan,
+.hud-link,
+[class*="drop-shadow-"] {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  animation: none !important;
+}
+
+.gradient-text,
+.gradient-text-static,
+.bg-clip-text {
+  background: none !important;
+  background-image: none !important;
+  color: #0F172A !important;
+  -webkit-text-fill-color: currentColor !important;
+  animation: none !important;
+}
+
+.holographic,
+.cyber-grid {
+  background-image: none !important;
+  animation: none !important;
+}
+
+.navbar-blur,
+.navbar-blur.scrolled {
+  background: hsl(var(--card) / 0.96);
+  border-color: hsl(var(--border));
+  box-shadow: var(--shadow-sm);
+}
+
+.section-divider {
+  background: hsl(var(--border));
+}
+
+.progress-cyber {
+  background: hsl(var(--muted));
+  border-radius: 9999px;
+}
+
+.progress-cyber-bar {
+  background: hsl(var(--secondary));
+  border-radius: 9999px;
+}
+
+[class*="from-cyan-"],
+[class*="from-teal-"],
+[class*="from-green-"],
+[class*="from-lime-"],
+[class*="from-emerald-"],
+[class*="from-pink-"],
+[class*="from-blue-"] {
+  --tw-gradient-from: hsl(var(--primary)) var(--tw-gradient-from-position);
+  --tw-gradient-to: hsl(var(--primary) / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+[class*="via-cyan-"],
+[class*="via-teal-"],
+[class*="via-green-"],
+[class*="via-lime-"],
+[class*="via-emerald-"],
+[class*="via-pink-"],
+[class*="via-blue-"] {
+  --tw-gradient-stops: var(--tw-gradient-from), hsl(var(--secondary)) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+
+[class*="to-cyan-"],
+[class*="to-teal-"],
+[class*="to-green-"],
+[class*="to-lime-"],
+[class*="to-emerald-"],
+[class*="to-pink-"],
+[class*="to-blue-"] {
+  --tw-gradient-to: hsl(var(--secondary)) var(--tw-gradient-to-position);
+}
+
+[class*="text-cyan-"],
+[class*="text-teal-"],
+[class*="text-green-"],
+[class*="text-lime-"],
+[class*="text-emerald-"] {
+  color: hsl(var(--secondary)) !important;
+}
+
+[class*="bg-cyan-"],
+[class*="bg-teal-"],
+[class*="bg-green-"],
+[class*="bg-lime-"],
+[class*="bg-emerald-"] {
+  background-color: hsl(var(--secondary) / 0.1) !important;
+}
+
+[class*="border-cyan-"],
+[class*="border-teal-"],
+[class*="border-green-"],
+[class*="border-lime-"],
+[class*="border-emerald-"] {
+  border-color: hsl(var(--secondary) / 0.25) !important;
+}
+
+[class*="shadow-"] {
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.tilt-3d:hover,
+.card-interactive:hover {
+  transform: translateY(-2px);
 }

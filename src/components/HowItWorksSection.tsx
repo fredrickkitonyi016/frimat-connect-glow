@@ -6,28 +6,28 @@ const steps = [
   {
     icon: PhoneCall,
     step: "01",
-    op: "Signal Received",
+    op: "Step 1",
     title: "Talk to Us",
     description: "Call, WhatsApp or fill the booking form. Tell us what you need — it takes two minutes.",
   },
   {
     icon: ClipboardList,
     step: "02",
-    op: "Diagnostic Mode Initiated",
+    op: "Step 2",
     title: "Free Site Survey & Quote",
     description: "We visit your home or business in Nairobi and nearby areas, check the site and send a clear quote.",
   },
   {
     icon: Wrench,
     step: "03",
-    op: "Deploy Security Grid",
+    op: "Step 3",
     title: "Fast Installation or Repair",
     description: "Our certified technicians do the work neatly and on time, using genuine parts and quality cable.",
   },
   {
     icon: ShieldCheck,
     step: "04",
-    op: "System Status: Operational",
+    op: "Step 4",
     title: "Support & Warranty",
     description: "You get a 90-day workmanship warranty plus free follow-up support whenever you need help.",
   },
@@ -40,7 +40,7 @@ export default function HowItWorksSection() {
     <section id="how-it-works" className="py-24 relative overflow-hidden bg-background">
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
-          <div className="hud-status mx-auto mb-5">Operations Protocol</div>
+          <div className="hud-status mx-auto mb-5">A simple process</div>
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
             <span className="text-foreground">How It </span>
             <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Works</span>

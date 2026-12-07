@@ -8,8 +8,7 @@ import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 
 /**
- * HUD-styled sign-in / sign-up screen guarding the Command Portal.
- * Both clients and admins use the same door; clearance is resolved after login.
+ * Shared client and staff sign-in screen for the protected website and portal.
  */
 const PortalSignIn = () => {
   const [mode, setMode] = useState<"signin" | "signup">("signin");
@@ -70,16 +69,16 @@ const PortalSignIn = () => {
       <header className="border-b border-primary/30 bg-background/90 backdrop-blur-xl">
         <div className="container mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
-            <Radio size={18} className="text-primary animate-pulse" />
-            <span className="font-mono text-xs sm:text-sm text-primary">
-              FRIMAT // COMMAND PORTAL
+            <Radio size={18} className="text-primary" />
+            <span className="text-sm font-semibold text-foreground">
+              FRIMAT Client Portal
             </span>
           </Link>
           <Link
             to="/"
-            className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground hover:text-primary transition-colors"
+            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
           >
-            <ArrowLeft size={12} /> Return to Main Site
+            <ArrowLeft size={14} /> Return to website
           </Link>
         </div>
       </header>
@@ -103,8 +102,8 @@ const PortalSignIn = () => {
 
           <div className="text-center mb-6">
             <Fingerprint size={30} className="mx-auto text-primary" />
-            <p className="font-mono text-[11px] text-accent mt-3">
-              [SECURE GATEWAY] IDENTITY VERIFICATION REQUIRED
+            <p className="text-sm font-medium text-secondary mt-3">
+              Secure account access
             </p>
             <h1 className="text-2xl mt-2">
               {mode === "signin" ? "Sign In to the Portal" : "Create Portal Access"}
@@ -120,10 +119,10 @@ const PortalSignIn = () => {
                 key={m}
                 type="button"
                 onClick={() => setMode(m)}
-                className={`rounded-lg border px-3 py-2 font-mono text-[11px] uppercase transition-all ${
+                className={`rounded-lg border px-3 py-2 text-sm transition-all ${
                   mode === m
-                    ? "border-primary bg-primary/10 text-primary shadow-[0_0_18px_hsl(var(--primary)/0.35)]"
-                    : "border-border/60 text-muted-foreground hover:border-accent hover:text-accent"
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border text-muted-foreground hover:border-primary hover:text-primary"
                 }`}
               >
                 {m === "signin" ? "Sign In" : "Register"}
@@ -133,7 +132,7 @@ const PortalSignIn = () => {
 
           <form onSubmit={submit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="portal-email" className="font-mono text-[11px] uppercase">
+              <Label htmlFor="portal-email" className="text-sm font-medium">
                 Email
               </Label>
               <div className="relative">
@@ -153,7 +152,7 @@ const PortalSignIn = () => {
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="portal-password" className="font-mono text-[11px] uppercase">
+              <Label htmlFor="portal-password" className="text-sm font-medium">
                 Password
               </Label>
               <div className="relative">
@@ -173,18 +172,18 @@ const PortalSignIn = () => {
               </div>
             </div>
 
-            <Button type="submit" disabled={busy} className="w-full font-mono text-xs uppercase">
+            <Button type="submit" disabled={busy} className="w-full">
               <ShieldCheck size={14} className="mr-2" />
               {busy
                 ? "Verifying…"
                 : mode === "signin"
                 ? "Authenticate Access"
-                : "Request Clearance"}
+                : "Create account"}
             </Button>
           </form>
 
-          <p className="font-mono text-[10px] text-muted-foreground text-center mt-5">
-            [SYSTEM] All sessions are encrypted. Admin clearance is granted by FRIMAT staff.
+          <p className="text-xs text-muted-foreground text-center mt-5">
+            Your account is protected. Admin access is managed by FRIMAT staff.
           </p>
         </div>
       </main>
