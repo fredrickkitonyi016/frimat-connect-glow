@@ -28,6 +28,7 @@ export type Database = {
           tracking_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string
           client_id: string
@@ -76,6 +77,7 @@ export type Database = {
           updated_at: string
           warranty_expires_at: string | null
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string
@@ -113,6 +115,7 @@ export type Database = {
           transaction_reference: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_ksh?: number
           client_id: string
@@ -158,6 +161,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           company?: string
           created_at?: string
@@ -191,6 +195,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_ksh?: number
           client_id: string
@@ -224,6 +229,7 @@ export type Database = {
           rating: number
           record_id: string | null
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           client_id: string
@@ -269,6 +275,7 @@ export type Database = {
           updated_at: string
           warranty_expires_at: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string
           client_id: string
@@ -315,6 +322,7 @@ export type Database = {
           record_id: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -346,6 +354,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -382,7 +391,7 @@ export type Database = {
         }
         Returns: undefined
       }
-      get_site_stats: { Args: never; Returns: Json }
+      get_site_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
