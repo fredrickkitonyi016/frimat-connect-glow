@@ -20,7 +20,7 @@ export default function Shop() {
         <div className="container mx-auto px-6 pt-10 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
             <span className="text-foreground">FRIMAT </span>
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Tech Shop</span>
+            <span className="text-secondary">Tech Shop</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Cameras, routers, laptops and accessories — supplied, installed and supported by our team in Nairobi.
@@ -36,7 +36,7 @@ export default function Shop() {
               placeholder="Search laptops, cameras, routers, accessories or brands…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-14 pl-12 pr-4 text-base rounded-lg bg-card/80 border-primary/40 focus-visible:ring-primary"
+              className="h-14 pl-12 pr-4 text-base rounded-lg bg-card border-border shadow-sm focus-visible:ring-primary"
             />
           </div>
           <div className="max-w-4xl mx-auto mt-5 flex flex-wrap justify-center gap-2">
@@ -46,8 +46,8 @@ export default function Shop() {
                 onClick={() => setActiveCategory(category)}
                 className={`px-4 py-2 rounded-md text-sm font-medium whitespace-nowrap border transition-all ${
                   activeCategory === category
-                    ? "bg-primary text-primary-foreground border-primary shadow-md"
-                    : "bg-card/60 text-foreground border-border hover:border-primary/60 hover:text-primary"
+                    ? "bg-primary text-primary-foreground border-primary shadow-sm"
+                    : "bg-card text-foreground border-border hover:border-secondary/50 hover:text-secondary"
                 }`}
               >
                 {category}

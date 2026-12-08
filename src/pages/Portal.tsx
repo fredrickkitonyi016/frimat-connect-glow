@@ -41,7 +41,22 @@ import {
 
 const ksh = (n: number) => `KSh ${n.toLocaleString("en-KE")}`;
 
-/* ---------------------------------- HUD bits --------------------------------- */
+/* ---------------------------- Shared dashboard UI ---------------------------- */
+
+const statusNames: Record<string, string> = {
+  "SIGNAL RECEIVED": "Request received",
+  "DIAGNOSTIC MODE": "Under diagnosis",
+  "HARDWARE REPLACEMENT": "Parts being replaced",
+  "READY FOR PICKUP": "Ready for collection",
+  COMPLETED: "Completed",
+  DUE: "Due",
+  PAID: "Paid",
+  QUOTE: "Quote",
+  "ORDER LOGGED": "Order received",
+  "PAYMENT INITIATED": "Payment started",
+};
+const formatStatus = (status: string) => statusNames[status] ?? status.toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase());
+const formatRole = (role: string) => role.charAt(0).toUpperCase() + role.slice(1);
 
 const Panel = ({
   title,
@@ -57,13 +72,8 @@ const Panel = ({
   className?: string;
 }) => (
   <section
-    className={`relative rounded-xl border border-primary/30 bg-card/40 backdrop-blur-sm p-4 sm:p-5 ${className}`}
+    className={`relative rounded-xl border border-border bg-card p-4 sm:p-5 shadow-sm ${className}`}
   >
-    {/* HUD bracket corners */}
-    <span className="pointer-events-none absolute -top-px -left-px h-4 w-4 border-t-2 border-l-2 border-primary" />
-    <span className="pointer-events-none absolute -top-px -right-px h-4 w-4 border-t-2 border-r-2 border-accent" />
-    <span className="pointer-events-none absolute -bottom-px -left-px h-4 w-4 border-b-2 border-l-2 border-accent" />
-    <span className="pointer-events-none absolute -bottom-px -right-px h-4 w-4 border-b-2 border-r-2 border-primary" />
     <header className="mb-4 flex items-center justify-between gap-3">
       <h2 className="flex items-center gap-2 text-sm sm:text-base tracking-wide">
         {Icon && <Icon size={16} className="text-primary" />}
@@ -119,15 +129,6 @@ const Gauge = ({
 
 /* --------------------------------- Static data -------------------------------- */
 
-const baseFeed = [
-  "[SYSTEM] Command portal handshake complete — session encrypted.",
-  "[SYSTEM] CCTV Node #04 Operational — 1080p stream stable.",
-  "[REPAIR] Ticket #FR-1049 Updated: Diagnostic Completed.",
-  "[NETWORK] WiFi Mesh AP-02 Online — 24 clients connected.",
-  "[BILLING] Invoice #INV-2291 issued: KSh 45,000 (CCTV 4-Cam Kit).",
-  "[SYSTEM] Warranty watchdog active — 3 devices under 90-day cover.",
-];
-
 const devices = [
   { name: "CCTV 4-Camera Kit (4K)", node: "NODE-01", type: "cctv", status: "ONLINE", warrantyDaysLeft: 62 },
   { name: "Enterprise WiFi Router", node: "NODE-02", type: "wifi", status: "ONLINE", warrantyDaysLeft: 38 },
@@ -158,18 +159,18 @@ const regions = ["Nairobi", "Kiambu", "Machakos", "Kajiado"];
 
 const ALL = ["admin", "staff", "client"] as const;
 const tabs = [
-  { id: "dashboard", label: "Command Center", icon: LayoutDashboard, roles: ALL },
-  { id: "equipment", label: "Equipment Tracker", icon: Camera, roles: ALL },
-  { id: "repairs", label: "Repair Terminal", icon: Wrench, roles: ALL },
+  { id: "dashboard", label: "Overview", icon: LayoutDashboard, roles: ALL },
+  { id: "equipment", label: "Equipment & Warranty", icon: Camera, roles: ALL },
+  { id: "repairs", label: "Repair Tracking", icon: Wrench, roles: ALL },
   { id: "billing", label: "Billing & Shop", icon: CreditCard, roles: ["admin", "client"] },
-  { id: "support", label: "Service Desk", icon: Headphones, roles: ALL },
+  { id: "support", label: "Support", icon: Headphones, roles: ALL },
   { id: "records", label: "Client Records", icon: Ticket, roles: ALL },
   { id: "devices", label: "My Devices", icon: HardDrive, roles: ALL },
   { id: "quotes", label: "Quotes & Estimates", icon: FileText, roles: ALL },
   { id: "chat", label: "Ticket Chat", icon: MessageSquare, roles: ALL },
   { id: "finance", label: "Orders & Invoices", icon: CreditCard, roles: ALL },
   { id: "reviews", label: "Reviews", icon: Star, roles: ["admin", "client"] },
-  { id: "operations", label: "Operations Control", icon: ShieldCheck, roles: ["admin", "staff"] },
+  { id: "operations", label: "Staff Tools", icon: ShieldCheck, roles: ["admin", "staff"] },
 ] as const;
 
 type TabId = (typeof tabs)[number]["id"];
@@ -187,7 +188,7 @@ const Portal = () => {
   const [clock, setClock] = useState(new Date());
 
   useEffect(() => {
-    document.title = "Client & Admin Command Portal | FRIMAT Technologies";
+    document.title = "Client Portal | FRIMAT Technologies";
     setQueue(getQueue());
     const unsub = subscribeQueue(() => setQueue(getQueue()));
     const t = setInterval(() => setClock(new Date()), 1000);
@@ -199,13 +200,7 @@ const Portal = () => {
 
   const feed = useMemo(
     () => [
-      ...queue.map(
-        (q) =>
-          `[QUEUE] ${q.id} — ${q.title.toUpperCase()} :: ${q.status}${
-            q.location ? ` @ ${q.location}` : ""
-          }`
-      ),
-      ...baseFeed,
+      ...queue.map((q) => `${q.id} — ${q.title} · ${formatStatus(q.status)}${q.location ? ` · ${q.location}` : ""}`),
     ],
     [queue]
   );
@@ -246,9 +241,7 @@ const Portal = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <p className="font-mono text-xs text-primary animate-pulse">
-          [SYSTEM] ESTABLISHING SECURE SESSION…
-        </p>
+        <p className="text-sm text-muted-foreground">Loading your account…</p>
       </div>
     );
   }
@@ -258,24 +251,24 @@ const Portal = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Global Command Navigation Bar */}
-      <header className="sticky top-0 z-50 border-b border-primary/30 bg-background/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-border bg-card/95 backdrop-blur-xl shadow-sm">
         <div className="container mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between gap-4 h-14">
             <Link to="/" className="flex items-center gap-2 shrink-0">
-              <Radio size={18} className="text-primary animate-pulse" />
-              <span className="font-mono text-xs sm:text-sm text-primary">FRIMAT // COMMAND PORTAL</span>
+              <Radio size={18} className="text-secondary" />
+              <span className="text-sm font-semibold text-foreground">FRIMAT Client Portal</span>
             </Link>
             <div className="flex items-center gap-3">
-              <span className="hidden md:inline font-mono text-[11px] text-muted-foreground">
-                SYSTEM STATUS: <span className="text-primary">OPERATIONAL</span> ·{" "}
+              <span className="hidden md:inline text-xs text-muted-foreground">
+                Last checked ·{" "}
                 {clock.toLocaleTimeString("en-KE", { hour12: false })} EAT
               </span>
-              <span className="rounded border border-accent/50 px-2 py-1 font-mono text-[10px] uppercase text-accent">
-                {role} clearance
+              <span className="rounded-full border border-secondary/30 bg-secondary/10 px-2.5 py-1 text-xs text-secondary">
+                {formatRole(role)} account
               </span>
               <button
                 onClick={() => void signOut()}
-                className="rounded border border-border/60 px-2 py-1 font-mono text-[10px] uppercase text-muted-foreground hover:border-primary hover:text-primary transition-colors"
+                className="rounded-md border border-border px-3 py-1.5 text-xs text-muted-foreground hover:bg-muted transition-colors"
               >
                 Sign Out
               </button>
@@ -292,7 +285,7 @@ const Portal = () => {
               <Link
                 key={l.to}
                 to={l.to}
-                className="flex items-center gap-2 whitespace-nowrap rounded border border-border/60 px-3 py-1.5 font-mono text-[11px] text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                className="flex items-center gap-2 whitespace-nowrap rounded-md border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 <l.icon size={12} />
                 {l.label}
@@ -304,10 +297,10 @@ const Portal = () => {
 
       <main className="container mx-auto px-4 sm:px-6 py-6 sm:py-10">
         <div className="mb-6">
-          <p className="font-mono text-[11px] text-accent">
-            [SECURE SESSION] {role.toUpperCase()} ACCESS · {user?.email}
+          <p className="text-sm text-muted-foreground">
+            Signed in as {user?.email}
           </p>
-          <h1 className="text-2xl sm:text-4xl mt-2">Command Portal</h1>
+          <h1 className="text-2xl sm:text-4xl mt-2">My Account</h1>
           <p className="text-muted-foreground mt-2 max-w-2xl">
             Track your CCTV systems, WiFi network, repairs, invoices and support tickets in one
             place. Everything you book on the main site shows up here automatically.
@@ -320,10 +313,10 @@ const Portal = () => {
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`flex items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-2 font-mono text-[11px] uppercase transition-all ${
+              className={`flex items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-2 text-sm transition-all ${
                 tab === t.id
-                  ? "border-primary bg-primary/10 text-primary shadow-[0_0_18px_hsl(var(--primary)/0.35)]"
-                  : "border-border/60 text-muted-foreground hover:border-accent hover:text-accent"
+                  ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                  : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
               }`}
             >
               <t.icon size={13} />
@@ -344,8 +337,8 @@ const Portal = () => {
 
             <div className="grid lg:grid-cols-3 gap-6">
               <Panel
-                title="System Status Feed"
-                tag="LIVE"
+                title="Latest Updates"
+                tag="Recent"
                 icon={Activity}
                 className="lg:col-span-2"
               >
@@ -353,28 +346,22 @@ const Portal = () => {
                   {feed.map((line, i) => (
                     <p
                       key={`${line}-${i}`}
-                      className={
-                        line.startsWith("[QUEUE]")
-                          ? "text-accent"
-                          : line.startsWith("[REPAIR]")
-                            ? "text-primary"
-                            : "text-muted-foreground"
-                      }
+                      className="text-muted-foreground"
                     >
-                      <span className="text-primary/60">
+                      <span className="text-muted-foreground/70">
                         {String(i + 1).padStart(2, "0")}&gt;
                       </span>{" "}
                       {line}
                     </p>
                   ))}
+                  {feed.length === 0 && <p className="text-muted-foreground">Your service and repair updates will appear here.</p>}
                 </div>
               </Panel>
 
-              <Panel title="Diagnostic Queue" tag={`${queue.length} SYNCED`} icon={Ticket}>
+              <Panel title="Service Requests" tag={`${queue.length} requests`} icon={Ticket}>
                 {queue.length === 0 ? (
                   <p className="font-mono text-[11px] text-muted-foreground">
-                    Queue empty. Bookings, purchases and survey requests from the main site appear
-                    here with a tracking ID.
+                    Requests you make on the website will appear here with a tracking number.
                   </p>
                 ) : (
                   <ul className="space-y-3">
@@ -391,7 +378,7 @@ const Portal = () => {
                   </ul>
                 )}
                 <Button className="w-full mt-4" onClick={() => setTab("support")}>
-                  Initiate Signal Dispatch
+                  Request Support
                 </Button>
               </Panel>
             </div>
@@ -401,7 +388,7 @@ const Portal = () => {
         {/* ---------------------------- Equipment ---------------------------- */}
         {tab === "equipment" && (
           <div className="grid lg:grid-cols-2 gap-6">
-            <Panel title="Hardware & Installation Hub" tag="CCTV / WIFI" icon={Camera}>
+            <Panel title="Installed Equipment" tag="CCTV & WiFi" icon={Camera}>
               <ul className="space-y-3">
                 {devices.map((d) => (
                   <li
@@ -441,7 +428,7 @@ const Portal = () => {
               </ul>
             </Panel>
 
-            <Panel title="Network Topology Status" tag="MESH MAP" icon={Wifi}>
+            <Panel title="Network Overview" tag="Network status" icon={Wifi}>
               <div className="rounded-lg border border-border/60 bg-background/60 p-4 font-mono text-[11px] space-y-2">
                 <p className="text-primary">[ROUTER] FRIMAT-GW-01 ─── UPLINK 98% STABLE</p>
                 <p className="text-muted-foreground pl-4">├── AP-01 · 12 clients · SIGNAL 92%</p>
@@ -474,7 +461,7 @@ const Portal = () => {
                         }`}
                       >
                         <p>[{String(i + 1).padStart(2, "0")}]</p>
-                        <p className="mt-1">{s}</p>
+                        <p className="mt-1">{formatStatus(s)}</p>
                         {done && <p className="mt-1 text-accent">✓ COMPLETE</p>}
                       </div>
                     );
@@ -494,7 +481,7 @@ const Portal = () => {
           <div className="grid lg:grid-cols-3 gap-6">
             <Panel
               title="Invoices & Quotes"
-              tag={`DUE ${ksh(pendingKsh)}`}
+              tag={`${ksh(pendingKsh)} due`}
               icon={CreditCard}
               className="lg:col-span-2"
             >
@@ -505,18 +492,18 @@ const Portal = () => {
                     className="rounded-lg border border-border/60 p-3 flex flex-wrap items-center justify-between gap-3"
                   >
                     <div>
-                      <p className="font-mono text-xs text-accent">{inv.id}</p>
+                      <p className="text-xs text-muted-foreground">{inv.id}</p>
                       <p className="text-sm mt-1">{inv.label}</p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-sm text-primary">{ksh(inv.amount)}</span>
+                      <span className="text-sm font-semibold text-foreground">{ksh(inv.amount)}</span>
                       <Button
                         size="sm"
                         variant="outline"
                         onClick={() =>
                           toast({
-                            title: `${inv.id} download queued`,
-                            description: "Your PDF copy will be emailed to you shortly.",
+                            title: `Preparing ${inv.id}`,
+                            description: "Your invoice download request has been received.",
                           })
                         }
                       >
@@ -527,8 +514,8 @@ const Portal = () => {
                           size="sm"
                           onClick={() =>
                             toast({
-                              title: "M-Pesa STK push (placeholder)",
-                              description: `Pay ${ksh(inv.amount)} for ${inv.id}. Payment integration pending activation.`,
+                              title: "M-Pesa payment",
+                              description: `Payment for ${inv.id} is not available in this sample invoice list.`,
                             })
                           }
                         >
@@ -536,7 +523,7 @@ const Portal = () => {
                         </Button>
                       )}
                       {inv.status === "PAID" && (
-                        <span className="font-mono text-[10px] text-primary">PAID</span>
+                        <span className="text-xs font-medium text-secondary">Paid</span>
                       )}
                     </div>
                   </li>
@@ -544,7 +531,7 @@ const Portal = () => {
               </ul>
             </Panel>
 
-            <Panel title="Quick Re-Supply" tag="SHOP LINK" icon={ShoppingBag}>
+            <Panel title="Quick Re-order" tag="Products" icon={ShoppingBag}>
               <p className="text-sm text-muted-foreground">
                 Re-order CCTV kits, routers, cables and accessories straight from our shop
                 inventory.
@@ -563,7 +550,7 @@ const Portal = () => {
                       status: "ORDER LOGGED",
                     });
                     toast({
-                      title: `Re-supply logged — ${rec.id}`,
+                      title: `Re-order request received — ${rec.id}`,
                       description: "Our team will confirm stock and pricing in KSh.",
                     });
                   }}
@@ -579,8 +566,8 @@ const Portal = () => {
         {tab === "support" && (
           <div className="grid lg:grid-cols-3 gap-6">
             <Panel
-              title="Initiate Signal Dispatch"
-              tag="NEW TICKET"
+              title="Request Support"
+              tag="New request"
               icon={Send}
               className="lg:col-span-2"
             >
@@ -627,7 +614,7 @@ const Portal = () => {
                     className="mt-2 w-full rounded-md border border-input bg-background px-3 py-2 text-sm font-mono"
                   >
                     <option>On-site survey</option>
-                    <option>Immediate technician assistance</option>
+                    <option>Technician assistance</option>
                     <option>CCTV fault</option>
                     <option>WiFi / network issue</option>
                     <option>Device repair</option>
@@ -644,12 +631,12 @@ const Portal = () => {
                   />
                 </div>
                 <Button type="submit" className="sm:col-span-2">
-                  <Send size={16} className="mr-2" /> Initiate Signal Dispatch
+                  <Send size={16} className="mr-2" /> Send Support Request
                 </Button>
               </form>
             </Panel>
 
-            <Panel title="Establish Direct Comm Link" tag="LIVE COMM" icon={Headphones}>
+            <Panel title="Contact FRIMAT" tag="Contact options" icon={Headphones}>
               <p className="text-sm text-muted-foreground">
                 Talk to a technician right now. We answer on WhatsApp and by phone during working
                 hours.
@@ -657,7 +644,7 @@ const Portal = () => {
               <div className="mt-4 space-y-3">
                 <Button asChild className="w-full">
                   <a
-                    href="https://wa.me/254112277289?text=Hello%20FRIMAT%20Technologies!%20I%20need%20help%20from%20the%20Command%20Portal."
+                    href="https://wa.me/254112277289?text=Hello%20FRIMAT%20Technologies!%20I%20need%20help%20with%20my%20service%20request."
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -672,27 +659,27 @@ const Portal = () => {
                 </Button>
               </div>
               <p className="font-mono text-[10px] text-muted-foreground mt-4">
-                COVERAGE: NAIROBI · KIAMBU · MACHAKOS · KAJIADO
+                Service areas: Nairobi · Kiambu · Machakos · Kajiado
               </p>
             </Panel>
           </div>
         )}
 
         {user && (["devices", "quotes", "chat", "finance", "reviews"] as const).includes(tab as never) && (
-          <Panel title={tabs.find((t) => t.id === tab)!.label} tag="LIVE DATABASE" icon={tabs.find((t) => t.id === tab)!.icon}>
+          <Panel title={tabs.find((t) => t.id === tab)!.label} tag="Account information" icon={tabs.find((t) => t.id === tab)!.icon}>
             <PortalHub section={tab as "devices"} userId={user.id} role={role} presetService={presetService} />
           </Panel>
         )}
 
         {tab === "records" && user && (
-          <Panel title="Client Records" tag="LIVE DATABASE" icon={Ticket}>
+          <Panel title="Client Records" tag="Account information" icon={Ticket}>
             <ClientRecords userId={user.id} role={role} />
           </Panel>
         )}
 
         {/* ------------------------- Operations (staff/admin) ------------------------- */}
         {tab === "operations" && role !== "client" && (
-          <Panel title="Operations Control" tag={`${role.toUpperCase()} ONLY`} icon={ShieldCheck}>
+          <Panel title="Staff Tools" tag="Staff access" icon={ShieldCheck}>
             <p className="text-sm text-muted-foreground mb-4">
               Every request from the main site. Update the status as work moves forward.
             </p>
@@ -706,7 +693,7 @@ const Portal = () => {
                     className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-border/50 bg-background/60 p-3"
                   >
                     <div>
-                      <p className="font-mono text-[11px] text-accent">{q.id} · {q.source.toUpperCase()}</p>
+                      <p className="text-xs text-muted-foreground">{q.id} · {formatRole(q.source)}</p>
                       <p className="text-sm">{q.title}</p>
                       {q.location && <p className="text-xs text-muted-foreground">{q.location}</p>}
                     </div>
@@ -719,10 +706,10 @@ const Portal = () => {
                         localStorage.setItem("frimat_portal_queue", JSON.stringify(next));
                         window.dispatchEvent(new Event(QUEUE_EVENT));
                       }}
-                      className="rounded border border-primary/40 bg-background px-2 py-1 font-mono text-[11px] text-primary"
+                      className="rounded-md border border-input bg-card px-2 py-1.5 text-sm text-foreground"
                     >
                       {["SIGNAL RECEIVED", "DIAGNOSTIC MODE", "HARDWARE REPLACEMENT", "READY FOR PICKUP", "COMPLETED"].map((s) => (
-                        <option key={s} value={s}>{s}</option>
+                        <option key={s} value={s}>{formatStatus(s)}</option>
                       ))}
                     </select>
                   </div>

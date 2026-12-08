@@ -269,14 +269,14 @@ export default function ShopSection({ searchQuery: controlledSearch, activeCateg
   console.log("Displayed products count:", displayedProducts.length);
   
   return (
-    <section id="shop" className="py-20" style={{ backgroundColor: '#f5f5f5' }}>
+    <section id="shop" className="py-20 bg-background">
       <div className="container mx-auto px-4">
         {/* Section Title */}
         <div className="text-center mb-8 fade-in">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: '#333' }}>
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
             ICT Products & Accessories
           </h2>
-          <p className="text-lg max-w-2xl mx-auto" style={{ color: '#666' }}>
+          <p className="text-lg max-w-2xl mx-auto text-muted-foreground">
             Browse our local inventory. Items not in stock can be ordered from AliExpress or Jumia Kenya
           </p>
         </div>
@@ -284,16 +284,16 @@ export default function ShopSection({ searchQuery: controlledSearch, activeCateg
         {/* Universal Search Bar (hidden when search is controlled from the Shop page) */}
         {!isControlled && (
         <div className="max-w-5xl mx-auto mb-8 fade-in">
-          <Card className="p-4 bg-white shadow-md">
+          <Card className="p-4 bg-card border-border shadow-sm">
             <div className="flex flex-col gap-3">
               <div className="flex-1 relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5" style={{ color: '#666' }} />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 <Input
                   type="text"
                   placeholder="Search for laptops, accessories, or brands (e.g., 'mouse', 'HP laptop', 'keyboard')..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10 h-12 text-base border-gray-300"
+                  className="pl-10 h-12 text-base border-input bg-card"
                 />
               </div>
             </div>
@@ -308,21 +308,19 @@ export default function ShopSection({ searchQuery: controlledSearch, activeCateg
           onMouseLeave={() => setIsPaused(false)}
         >
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-2xl font-bold" style={{ color: '#333' }}>
-              🔥 Featured Accessories
+            <h3 className="text-2xl font-bold text-foreground">
+              Featured Accessories
             </h3>
             <div className="flex items-center gap-2">
               <button
                 onClick={prevAccessories}
-                className="p-2 rounded-full bg-white shadow-md hover:shadow-lg transition-all"
-                style={{ color: '#ff6a00' }}
+                className="p-2 rounded-full bg-card border border-border text-primary shadow-sm hover:shadow-md transition-all"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
               <button
                 onClick={nextAccessories}
-                className="p-2 rounded-full bg-white shadow-md hover:shadow-lg transition-all"
-                style={{ color: '#ff6a00' }}
+                className="p-2 rounded-full bg-card border border-border text-primary shadow-sm hover:shadow-md transition-all"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -334,9 +332,7 @@ export default function ShopSection({ searchQuery: controlledSearch, activeCateg
                     className={`w-2 h-2 rounded-full transition-all ${
                       Math.floor(accessoryIndex / accessoriesPerView) === i ? 'w-6' : ''
                     }`}
-                    style={{ 
-                      backgroundColor: Math.floor(accessoryIndex / accessoriesPerView) === i ? '#ff6a00' : '#ccc' 
-                    }}
+                    className={Math.floor(accessoryIndex / accessoriesPerView) === i ? "bg-primary" : "bg-border"}
                   />
                 ))}
               </div>
@@ -346,19 +342,17 @@ export default function ShopSection({ searchQuery: controlledSearch, activeCateg
             {visibleAccessories.map((product, index) => (
               <Card
                 key={`accessory-${accessoryIndex}-${index}`}
-                className="bg-white rounded-xl overflow-hidden group hover:shadow-xl transition-all duration-500 hover:-translate-y-1 relative animate-fade-in"
+                className="bg-card border border-border rounded-xl overflow-hidden group hover:shadow-md transition-all duration-300 hover:-translate-y-1 relative animate-fade-in"
               >
                 {/* Discount Badge */}
                 {product.discount && (
-                  <div className="absolute top-2 left-2 px-2 py-1 rounded-md text-xs font-bold text-white z-10"
-                       style={{ backgroundColor: '#ff4747' }}>
+                  <div className="absolute top-2 left-2 px-2 py-1 rounded-md text-xs font-bold bg-destructive text-destructive-foreground z-10">
                     -{product.discount}%
                   </div>
                 )}
                 {/* Tag Badge */}
                 {product.tag && (
-                  <div className="absolute top-2 right-2 px-2 py-1 rounded-md text-xs font-semibold text-white z-10 flex items-center gap-1"
-                       style={{ backgroundColor: '#ff6a00' }}>
+                  <div className="absolute top-2 right-2 px-2 py-1 rounded-md text-xs font-semibold bg-secondary text-secondary-foreground z-10 flex items-center gap-1">
                     {product.tag === "Hot Deal" && <Flame className="h-3 w-3" />}
                     {product.tag === "Best Seller" && <TrendingUp className="h-3 w-3" />}
                     {product.tag === "Free Delivery" && <Truck className="h-3 w-3" />}
@@ -369,7 +363,7 @@ export default function ShopSection({ searchQuery: controlledSearch, activeCateg
                 )}
                 {/* Product Image */}
                 <div 
-                  className="relative h-40 bg-gray-100 overflow-hidden cursor-pointer"
+                  className="relative h-40 bg-muted overflow-hidden cursor-pointer"
                   onClick={() => {
                     setSelectedProduct(product);
                     setIsModalOpen(true);
@@ -385,7 +379,7 @@ export default function ShopSection({ searchQuery: controlledSearch, activeCateg
                 <div className="p-3 space-y-2">
                   <h4 
                     className="font-medium text-sm line-clamp-2 cursor-pointer hover:underline" 
-                    style={{ color: '#333' }}
+                    className="text-foreground"
                     onClick={() => {
                       setSelectedProduct(product);
                       setIsModalOpen(true);
@@ -395,13 +389,13 @@ export default function ShopSection({ searchQuery: controlledSearch, activeCateg
                   </h4>
                   <div className="flex items-center gap-1">
                     <Star className="h-3 w-3 fill-lime-400 text-lime-400" />
-                    <span className="text-xs" style={{ color: '#666' }}>{product.rating}</span>
-                    <span className="text-xs" style={{ color: '#999' }}>({product.reviews})</span>
+                    <span className="text-xs text-muted-foreground">{product.rating}</span>
+                    <span className="text-xs text-muted-foreground">({product.reviews})</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-base" style={{ color: '#ff4747' }}>{product.price}</span>
+                    <span className="font-bold text-base text-foreground">{product.price}</span>
                     {product.original && (
-                      <span className="text-xs line-through" style={{ color: '#999' }}>{product.original}</span>
+                      <span className="text-xs line-through text-muted-foreground">{product.original}</span>
                     )}
                   </div>
                   <Button
@@ -412,8 +406,7 @@ export default function ShopSection({ searchQuery: controlledSearch, activeCateg
                       image: product.image,
                       category: product.category,
                     })}
-                    className="w-full text-white text-sm py-1 h-8"
-                    style={{ backgroundColor: '#ff6a00' }}
+                    className="w-full text-sm py-1 h-8"
                   >
                     <ShoppingCart className="h-3 w-3 mr-1" />
                     Add
@@ -428,7 +421,7 @@ export default function ShopSection({ searchQuery: controlledSearch, activeCateg
         <div className="fade-in">
           {/* Category Bar (hidden when categories are controlled from the Shop page) */}
           {!isControlled && (
-            <div className="mb-6 bg-white rounded-lg shadow-sm p-4">
+            <div className="mb-6 bg-card border border-border rounded-lg shadow-sm p-4">
               <div className="flex gap-2 flex-wrap">
                 {shopCategories.map((category) => (
                   <button
@@ -436,10 +429,9 @@ export default function ShopSection({ searchQuery: controlledSearch, activeCateg
                     onClick={() => setActiveCategory(category)}
                     className={`px-4 py-2 rounded-md whitespace-nowrap text-sm font-medium transition-all ${
                       activeCategory === category
-                        ? 'text-white shadow-md'
-                        : 'bg-gray-100 hover:bg-gray-200'
+                        ? 'bg-primary text-primary-foreground shadow-sm'
+                        : 'bg-muted text-foreground hover:bg-muted/70'
                     }`}
-                    style={activeCategory === category ? { backgroundColor: '#ff6a00' } : { color: '#333' }}
                   >
                     {category}
                   </button>
@@ -449,15 +441,14 @@ export default function ShopSection({ searchQuery: controlledSearch, activeCateg
           )}
 
             {/* Sorting & Filter Bar */}
-            <div className="mb-6 bg-white rounded-lg shadow-sm p-4">
+            <div className="mb-6 bg-card border border-border rounded-lg shadow-sm p-4">
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div className="flex items-center gap-4 flex-wrap">
-                  <span className="text-sm font-medium" style={{ color: '#333' }}>Sort by:</span>
+                  <span className="text-sm font-medium text-foreground">Sort by:</span>
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="px-3 py-2 border border-gray-300 rounded-md text-sm"
-                    style={{ color: '#333' }}
+                    className="px-3 py-2 border border-input rounded-md bg-card text-foreground text-sm"
                   >
                     <option value="best-match">Best Match</option>
                     <option value="price-low">Price: Low to High</option>
@@ -480,20 +471,18 @@ export default function ShopSection({ searchQuery: controlledSearch, activeCateg
               {displayedProducts.map((product, index) => (
                 <Card
                   key={index}
-                  className="bg-white rounded-xl overflow-hidden group hover:shadow-xl transition-all duration-300 hover:-translate-y-1 relative"
+                  className="bg-card border border-border rounded-xl overflow-hidden group hover:shadow-md transition-all duration-300 hover:-translate-y-1 relative"
                 >
                   {/* Discount Badge */}
                   {product.discount && (
-                    <div className="absolute top-2 left-2 px-2 py-1 rounded-md text-xs font-bold text-white z-10"
-                         style={{ backgroundColor: '#ff4747' }}>
+                    <div className="absolute top-2 left-2 px-2 py-1 rounded-md text-xs font-bold bg-destructive text-destructive-foreground z-10">
                       -{product.discount}%
                     </div>
                   )}
 
                   {/* Tag Badge */}
                   {product.tag && (
-                    <div className="absolute top-2 right-2 px-2 py-1 rounded-md text-xs font-semibold text-white z-10 flex items-center gap-1"
-                         style={{ backgroundColor: '#ff6a00' }}>
+                    <div className="absolute top-2 right-2 px-2 py-1 rounded-md text-xs font-semibold bg-secondary text-secondary-foreground z-10 flex items-center gap-1">
                       {product.tag === "Hot Deal" && <Flame className="h-3 w-3" />}
                       {product.tag === "Best Seller" && <TrendingUp className="h-3 w-3" />}
                       {product.tag === "Free Delivery" && <Truck className="h-3 w-3" />}
@@ -505,11 +494,11 @@ export default function ShopSection({ searchQuery: controlledSearch, activeCateg
 
                   {/* Wishlist Icon */}
                   <button className="absolute top-2 right-2 p-2 rounded-full bg-white/80 hover:bg-white z-20 transition-all opacity-0 group-hover:opacity-100">
-                    <Heart className="h-4 w-4" style={{ color: '#666' }} />
+                    <Heart className="h-4 w-4 text-muted-foreground" />
                   </button>
 
                   {/* Product Image */}
-                  <div className="relative h-48 bg-gray-100 overflow-hidden">
+                  <div className="relative h-48 bg-muted overflow-hidden">
                     <img
                       src={product.image}
                       alt={product.name}
@@ -519,17 +508,17 @@ export default function ShopSection({ searchQuery: controlledSearch, activeCateg
 
                   {/* Product Info */}
                   <div className="p-3 space-y-2">
-                    <h4 className="font-medium text-sm line-clamp-2 min-h-[2.5rem]" style={{ color: '#333' }}>
+                    <h4 className="font-medium text-sm line-clamp-2 min-h-[2.5rem] text-foreground">
                       {product.name}
                     </h4>
 
                     {/* Price */}
                     <div className="flex items-baseline gap-2">
-                      <span className="text-xl font-bold" style={{ color: '#ff6a00' }}>
+                      <span className="text-xl font-bold text-foreground">
                         {product.price}
                       </span>
                       {product.original && (
-                        <span className="text-xs line-through" style={{ color: '#999' }}>
+                        <span className="text-xs line-through text-muted-foreground">
                           {product.original}
                         </span>
                       )}
@@ -542,18 +531,18 @@ export default function ShopSection({ searchQuery: controlledSearch, activeCateg
                           <Star
                             key={i}
                             className="h-3 w-3"
-                            fill={i < Math.floor(parseFloat(product.rating)) ? '#ffd700' : 'none'}
-                            style={{ color: '#ffd700' }}
+                            fill={i < Math.floor(parseFloat(product.rating)) ? 'currentColor' : 'none'}
+                            className="h-3 w-3 text-amber-500"
                           />
                         ))}
                       </div>
-                      <span className="text-xs" style={{ color: '#666' }}>
+                      <span className="text-xs text-muted-foreground">
                         {product.rating} ({product.reviews})
                       </span>
                     </div>
 
                     {product.tag === "Free Delivery" && (
-                      <div className="text-xs flex items-center gap-1" style={{ color: '#666' }}>
+                      <div className="text-xs flex items-center gap-1 text-muted-foreground">
                         <Truck className="h-3 w-3" />
                         Free Delivery
                       </div>
@@ -563,7 +552,6 @@ export default function ShopSection({ searchQuery: controlledSearch, activeCateg
                     <div className="flex gap-2 pt-2">
                       <Button 
                         className="flex-1 text-xs h-8"
-                        style={{ backgroundColor: '#ff6a00', color: 'white' }}
                         onClick={() => {
                           const priceValue = parseFloat(product.price.replace(/[^\d.]/g, ''));
                           addToCart({
@@ -581,7 +569,6 @@ export default function ShopSection({ searchQuery: controlledSearch, activeCateg
                       <Button 
                         variant="outline" 
                         className="flex-1 text-xs h-8"
-                        style={{ borderColor: '#ff6a00', color: '#ff6a00' }}
                         onClick={() => {
                           setSelectedProduct(product);
                           setIsModalOpen(true);
@@ -615,18 +602,17 @@ export default function ShopSection({ searchQuery: controlledSearch, activeCateg
 
         {/* Shop CTA */}
         <div className="text-center mt-16">
-          <div className="bg-white rounded-lg shadow-md p-8 max-w-4xl mx-auto">
-            <h3 className="text-3xl font-bold mb-4" style={{ color: '#333' }}>
+          <div className="bg-card border border-border rounded-lg shadow-sm p-8 max-w-4xl mx-auto">
+            <h3 className="text-3xl font-bold mb-4 text-foreground">
               Can't Find What You're Looking For?
             </h3>
-            <p className="text-lg mb-6" style={{ color: '#666' }}>
+            <p className="text-lg mb-6 text-muted-foreground">
               We can order products from AliExpress and Jumia Kenya if they're not in our local inventory. Contact us for availability and pricing.
             </p>
             <div className="flex justify-center">
               <Button 
                 variant="outline" 
                 size="lg"
-                style={{ borderColor: '#ff6a00', color: '#ff6a00' }}
               >
                 Contact Sales: +254112277289
               </Button>
